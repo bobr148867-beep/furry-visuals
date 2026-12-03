@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Furry Visuals v10.0 — Minecraft PvP & Visual Mod</title>
+  <style>
+    :root { --c1: #9d4edd; --c2: #ff007f; --bg: #09090f; --card: #12121c; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: #fff; overflow-x: hidden; }
+    .glow { position: fixed; width: 420px; height: 420px; border-radius: 50%; filter: blur(130px); opacity: 0.25; z-index: -1; }
+    .g1 { top: -100px; left: -100px; background: var(--c1); }
+    .g2 { bottom: -100px; right: -100px; background: var(--c2); }
+    header { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+    .logo { font-size: 22px; font-weight: 800; background: linear-gradient(90deg, var(--c1), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .lang-btn { background: var(--card); border: 1px solid #2a2a3d; color: #fff; padding: 8px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+    .hero { text-align: center; max-width: 780px; margin: 50px auto 60px; padding: 0 20px; }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 99px; background: rgba(255,0,127,0.15); border: 1px solid var(--c2); color: #ff85c1; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+    h1 { font-size: 48px; line-height: 1.15; margin-bottom: 18px; }
+    h1 span { background: linear-gradient(90deg, var(--c1), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: #a0a0b8; font-size: 18px; margin-bottom: 32px; line-height: 1.6; }
+    .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-main { padding: 15px 32px; border-radius: 14px; background: linear-gradient(90deg, var(--c1), var(--c2)); color: #fff; text-decoration: none; font-weight: 800; font-size: 16px; box-shadow: 0 8px 28px rgba(255,0,127,0.35); transition: 0.2s; }
+    .btn-main:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .btn-sec { padding: 15px 26px; border-radius: 14px; background: var(--card); border: 1px solid #2a2a3d; color: #fff; text-decoration: none; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; max-width: 1100px; margin: 0 auto 70px; padding: 0 20px; }
+    .card { background: var(--card); border: 1px solid #222234; border-radius: 18px; padding: 24px; transition: 0.2s; }
+    .card:hover { border-color: var(--c2); transform: translateY(-3px); }
+    .card h3 { font-size: 19px; margin-bottom: 10px; color: #fff; }
+    .card p { color: #9494ad; font-size: 14px; line-height: 1.5; }
+    .install { max-width: 800px; margin: 0 auto 80px; padding: 30px; background: var(--card); border-radius: 20px; border: 1px solid #252538; }
+    .install h2 { margin-bottom: 16px; font-size: 24px; }
+    .install ol { padding-left: 20px; color: #b8b8cf; line-height: 1.9; }
+    footer { text-align: center; padding: 30px; color: #666680; font-size: 14px; border-top: 1px solid #181824; }
+  </style>
+</head>
+<body>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <header>
+    <div class="logo">🐾 FURRY VISUALS</div>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">Язык: RU</button>
+  </header>
+
+  <section class="hero">
+    <div class="badge" data-ru="✨ РЕЛИЗ v10.0 • FABRIC 1.20.1" data-en="✨ RELEASE v10.0 • FABRIC 1.20.1">✨ РЕЛИЗ v10.0 • FABRIC 1.20.1</div>
+    <h1 data-ru="Стильные визуалы и <span>PvP-эффекты</span> для Minecraft" data-en="Stylish Visuals & <span>PvP Effects</span> for Minecraft">Стильные визуалы и <span>PvP-эффекты</span> для Minecraft</h1>
+    <p data-ru="Объёмные 3D-ушки и крылья, летающий питомец, 8 анимаций меча, Target HUD с зачарованиями, кастомные звуки критов и салюты при убийстве." data-en="3D furry ears & wings, floating pet companion, 8 sword swing animations, Target HUD with enchants, custom crit sounds & firework kill effects.">Объёмные 3D-ушки и крылья, летающий питомец, 8 анимаций меча, Target HUD с зачарованиями, кастомные звуки критов и салюты при убийстве.</p>
+    <div class="btn-row">
+      <a href="furyclient-1.0.0.jar" download class="btn-main" data-ru="⬇ Скачать Furry Visuals v10.0 (.jar)" data-en="⬇ Download Furry Visuals v10.0 (.jar)">⬇ Скачать Furry Visuals v10.0 (.jar)</a>
+      <a href="#install" class="btn-sec" data-ru="Как установить" data-en="How to install">Как установить</a>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3 data-ru="🦊 3D-ушки, крылья и питомец" data-en="🦊 3D Ears, Wings & Pet">🦊 3D-ушки, крылья и питомец</h3>
+      <p data-ru="Объёмные неоновые ушки на голове, анимированные крылья за спиной и летающий лисёнок-компаньон в цвет выбранной темы." data-en="Volume neon ears, animated wings on your back and a floating fox pet matching your theme.">Объёмные неоновые ушки на голове, анимированные крылья за спиной и летающий лисёнок-компаньон в цвет выбранной темы.</p>
+    </div>
+    <div class="card">
+      <h3 data-ru="⚔️ 8 стилей анимации меча" data-en="⚔️ 8 Sword Swing Styles">⚔️ 8 стилей анимации меча</h3>
+      <p data-ru="Smooth 1.8, Exhibition, Tap 1.7, Sigma, Shove, Spin 360, Slash и Pulse — выбери идеальный взмах для PvP." data-en="Smooth 1.8, Exhibition, Tap 1.7, Sigma, Shove, Spin 360, Slash and Pulse — pick your best PvP swing.">Smooth 1.8, Exhibition, Tap 1.7, Sigma, Shove, Spin 360, Slash и Pulse — выбери идеальный взмах для PvP.</p>
+    </div>
+    <div class="card">
+      <h3 data-ru="🛡️ Умный HUD и Броня" data-en="🛡️ Smart HUD & Armor">🛡️ Умный HUD и Броня</h3>
+      <p data-ru="Target HUD, броня с прочностью в % и чарами, счётчик тотемов, Keystrokes + CPS и сетка инвентаря с перетаскиванием мышкой." data-en="Target HUD, armor durability % & enchants, totem counter, Keystrokes + CPS and draggable inventory.">Target HUD, броня с прочностью в % и чарами, счётчик тотемов, Keystrokes + CPS и сетка инвентаря с перетаскиванием мышкой.</p>
+    </div>
+    <div class="card">
+      <h3 data-ru="🎵 Звуки и Эффекты смерти" data-en="🎵 Custom Sounds & Kill FX">🎵 Звуки и Эффекты смерти</h3>
+      <p data-ru="Мяу при крите, звон при сносе тотема и зельях, 6 форм частиц ударов и 5 анимаций смерти включая салют." data-en="Meow on crit, chime on totem pop & potions, 6 hit particle shapes and 5 death animations.">Мяу при крите, звон при сносе тотема и зельях, 6 форм частиц ударов и 5 анимаций смерти включая салют.</p>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <h2 data-ru="📦 Установка за 1 минуту" data-en="📦 1-Minute Installation">📦 Установка за 1 минуту</h2>
+    <ol>
+      <li data-ru="Установи Fabric Loader для Minecraft 1.20.1 и мод Fabric API." data-en="Install Fabric Loader for Minecraft 1.20.1 and Fabric API.">Установи Fabric Loader для Minecraft 1.20.1 и мод Fabric API.</li>
+      <li data-ru="Скачай файл furyclient-1.0.0.jar по кнопке выше и закинь его в папку .minecraft/mods." data-en="Download furyclient-1.0.0.jar above and put it into your .minecraft/mods folder.">Скачай файл furyclient-1.0.0.jar по кнопке выше и закинь его в папку .minecraft/mods.</li>
+      <li data-ru="Зайди в игру и нажми Правый Shift (Right Shift), чтобы открыть меню Furry Visuals." data-en="Launch the game and press Right Shift to open the Furry Visuals menu.">Зайди в игру и нажми Правый Shift (Right Shift), чтобы открыть меню Furry Visuals.</li>
+    </ol>
+  </section>
+
+  <footer>Furry Visuals v10.0 • Made for PvP & Visual Lovers 🐾</footer>
+
+  <script>
+    let ru = true;
+    function toggleLang() {
+      ru = !ru;
+      document.getElementById('langBtn').innerText = ru ? 'Язык: RU' : 'Lang: EN';
+      document.querySelectorAll('[data-ru]').forEach(el => {
+        el.innerHTML = ru ? el.getAttribute('data-ru') : el.getAttribute('data-en');
+      });
+    }
+  </script>
+</body>
+</html>
